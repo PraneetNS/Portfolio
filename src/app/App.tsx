@@ -62,6 +62,120 @@ const projectsData: ProjectItem[] = [
   },
 ]
 
+interface MergedPrItem {
+  number: number
+  title: string
+  url: string
+  mergedDate: string
+}
+
+interface OpenSourceRepo {
+  repo: string
+  repoUrl: string
+  language: string
+  stars: string
+  prs: MergedPrItem[]
+}
+
+const GITHUB_MERGED_PRS_URL = 'https://github.com/pulls?q=is%3Apr+author%3APraneetNS+is%3Amerged+-user%3APraneetNS'
+
+const openSourceData: OpenSourceRepo[] = [
+  {
+    repo: 'affaan-m/ECC',
+    repoUrl: 'https://github.com/affaan-m/ECC',
+    language: 'JavaScript',
+    stars: '332k+',
+    prs: [
+      {
+        number: 4557,
+        title: 'fix(security): harden runCommand quote and Windows metacharacter parsing',
+        url: 'https://github.com/affaan-m/ECC/pull/4557',
+        mergedDate: 'Dec 2026',
+      },
+      {
+        number: 4446,
+        title: 'fix(hooks): detect OpenSSH/PGP keys, github_pat_, sk- keys, and unquoted secrets in governance capture',
+        url: 'https://github.com/affaan-m/ECC/pull/4446',
+        mergedDate: 'Dec 2026',
+      },
+    ],
+  },
+  {
+    repo: 'n8n-io/n8n',
+    repoUrl: 'https://github.com/n8n-io/n8n',
+    language: 'TypeScript',
+    stars: '216k+',
+    prs: [
+      {
+        number: 47998,
+        title: 'fix(core): Preserve computed property access in optional-chaining expression extensions',
+        url: 'https://github.com/n8n-io/n8n/pull/47998',
+        mergedDate: 'Dec 2026',
+      },
+    ],
+  },
+  {
+    repo: 'home-assistant/core',
+    repoUrl: 'https://github.com/home-assistant/core',
+    language: 'Python',
+    stars: '93k+',
+    prs: [
+      {
+        number: 199588,
+        title: 'Fix AsyncIteratorReader.read returning short reads across small chunks',
+        url: 'https://github.com/home-assistant/core/pull/199588',
+        mergedDate: 'Dec 2026',
+      },
+      {
+        number: 199589,
+        title: 'Return after sending not_found error in ws_delete_item',
+        url: 'https://github.com/home-assistant/core/pull/199589',
+        mergedDate: 'Dec 2026',
+      },
+      {
+        number: 199590,
+        title: 'Handle reversed input ranges in template remap clamp mode',
+        url: 'https://github.com/home-assistant/core/pull/199590',
+        mergedDate: 'Dec 2026',
+      },
+    ],
+  },
+  {
+    repo: 'yushui2022/Moltskin-Browser',
+    repoUrl: 'https://github.com/yushui2022/Moltskin-Browser',
+    language: 'Python',
+    stars: '3k+',
+    prs: [
+      {
+        number: 203,
+        title: 'fix(compat): avoid orphan proxies on rejected AdsPower updates',
+        url: 'https://github.com/yushui2022/Moltskin-Browser/pull/203',
+        mergedDate: 'Dec 2026',
+      },
+    ],
+  },
+  {
+    repo: 'heymrun/heym',
+    repoUrl: 'https://github.com/heymrun/heym',
+    language: 'Python',
+    stars: '1.5k+',
+    prs: [
+      {
+        number: 1350,
+        title: 'fix(json_output): unwrap fenced JSON containing triple backticks in strings (#1347)',
+        url: 'https://github.com/heymrun/heym/pull/1350',
+        mergedDate: 'Dec 2026',
+      },
+      {
+        number: 1352,
+        title: 'fix(schedules): compare DST range bounds in UTC (#1345)',
+        url: 'https://github.com/heymrun/heym/pull/1352',
+        mergedDate: 'Dec 2026',
+      },
+    ],
+  },
+]
+
 interface SkillCategory {
   category: string
   items: string[]
@@ -233,6 +347,16 @@ function FolderGitIcon() {
       <circle cx="6" cy="6" r="3" />
       <path d="M6 9v12" />
       <path d="M18 15a9 9 0 0 0-9-9" />
+    </svg>
+  )
+}
+
+function GitMergeIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="18" cy="18" r="3" />
+      <circle cx="6" cy="6" r="3" />
+      <path d="M6 21V9a9 9 0 0 0 9 9" />
     </svg>
   )
 }
@@ -476,7 +600,7 @@ export function App() {
 
   // 1. Scroll-Spy observer for active dock indicator
   useEffect(() => {
-    const sectionIds = ['top', 'about', 'work', 'writing', 'skills', 'projects', 'education']
+    const sectionIds = ['top', 'about', 'work', 'writing', 'skills', 'projects', 'open-source', 'education']
     const handleScroll = () => {
       if (isProgrammaticScrollRef.current) return
 
@@ -607,6 +731,7 @@ export function App() {
       { label: 'Go to Writing & Essays', icon: <BookOpenIcon />, action: () => scrollToSection('writing') },
       { label: 'Go to Skills', icon: <LayersIcon />, action: () => scrollToSection('skills') },
       { label: 'Go to Projects', icon: <FolderGitIcon />, action: () => scrollToSection('projects') },
+      { label: 'Go to Open Source Contributions', icon: <GitMergeIcon />, action: () => scrollToSection('open-source') },
       { label: 'Go to Education', icon: <GraduationCapIcon />, action: () => scrollToSection('education') },
       {
         label: 'Open Substack Publication (praneetsavant.substack.com)',
@@ -1057,6 +1182,65 @@ export function App() {
         </section>
 
         {/* ==================================================
+            OPEN SOURCE CONTRIBUTIONS SECTION (#open-source)
+            ================================================== */}
+        <section className="portfolio-section" id="open-source" aria-label="Open Source Contributions Section">
+          <div className="writing-section-header">
+            <div>
+              <h2 className="section-title">Open Source Contributions</h2>
+              <p className="section-subtitle">Merged pull requests to external repositories</p>
+            </div>
+            <div className="writing-actions-row">
+              <a
+                href={GITHUB_MERGED_PRS_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="action-pill-btn"
+                aria-label="View all merged pull requests on GitHub"
+              >
+                <GithubIcon />
+                <span>All merged PRs</span>
+                <ArrowUpRight />
+              </a>
+            </div>
+          </div>
+
+          <div className="oss-grid">
+            {openSourceData.map((item) => (
+              <article className="oss-card" key={item.repo}>
+                <div className="oss-card-top">
+                  <h3 className="oss-repo-name">
+                    <a href={item.repoUrl} target="_blank" rel="noreferrer">
+                      {item.repo}
+                      <ArrowUpRight />
+                    </a>
+                  </h3>
+                  <div className="oss-repo-meta">
+                    <span className="project-tag-pill">{item.language}</span>
+                    <span className="oss-stars-pill">★ {item.stars}</span>
+                  </div>
+                </div>
+
+                <ul className="oss-pr-list">
+                  {item.prs.map((pr) => (
+                    <li className="oss-pr-item" key={pr.number}>
+                      <a href={pr.url} target="_blank" rel="noreferrer" className="oss-pr-link">
+                        <span className="oss-merged-badge">
+                          <GitMergeIcon />
+                          <span>#{pr.number}</span>
+                        </span>
+                        <span className="oss-pr-title">{pr.title}</span>
+                        <span className="oss-pr-date">{pr.mergedDate}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ==================================================
             EDUCATION SECTION (#education)
             ================================================== */}
         <section className="portfolio-section" id="education" aria-label="Education Section">
@@ -1148,6 +1332,16 @@ export function App() {
           >
             <FolderGitIcon />
             <span className="dock-label">Projects</span>
+          </a>
+
+          <a
+            href="#open-source"
+            className={`dock-item ${activeSection === 'open-source' ? 'active' : ''}`}
+            onClick={(e) => { e.preventDefault(); scrollToSection('open-source'); }}
+            aria-label="Open Source Contributions"
+          >
+            <GitMergeIcon />
+            <span className="dock-label">Open Source</span>
           </a>
 
           <a

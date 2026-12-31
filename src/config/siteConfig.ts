@@ -11,6 +11,7 @@ export const siteConfig = {
     github: 'https://github.com/PraneetNS',
     linkedin: 'https://linkedin.com/in/praneetsavant',
     x: 'https://x.com/praneetsavant',
+    huggingface: 'https://huggingface.co/PraneetNS',
   },
   enterKitchen: {
     mode: 'message' as 'message' | 'navigate' | 'transition',

@@ -490,6 +490,19 @@ function XTwitterIcon() {
   )
 }
 
+function HuggingFaceIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 9.5a1 1 0 1 0 0 .01" />
+      <path d="M15.5 9.5a1 1 0 1 0 0 .01" />
+      <path d="M8.5 13.5c.8 1.5 2.1 2.25 3.5 2.25s2.7-.75 3.5-2.25" />
+      <path d="M4.5 15.5c1 1.5 2.2 2 3.5 1.5" />
+      <path d="M19.5 15.5c-1 1.5-2.2 2-3.5 1.5" />
+    </svg>
+  )
+}
+
 function GlobeIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -862,6 +875,14 @@ export function App() {
         },
       },
       {
+        label: 'Open Hugging Face Profile (PraneetNS)',
+        icon: <HuggingFaceIcon />,
+        action: () => {
+          window.open('https://huggingface.co/PraneetNS', '_blank', 'noreferrer')
+          setCommandOpen(false)
+        },
+      },
+      {
         label: 'Open NeuroArena Live Demo (neuroarena.in)',
         icon: <GlobeIcon />,
         action: () => {
@@ -948,6 +969,9 @@ export function App() {
                 </a>
                 <a className="social-btn" href="https://x.com/praneetsavant" target="_blank" rel="noreferrer" aria-label="X Profile">
                   <XTwitterIcon />
+                </a>
+                <a className="social-btn" href="https://huggingface.co/PraneetNS" target="_blank" rel="noreferrer" aria-label="Hugging Face Profile" title="Hugging Face">
+                  <HuggingFaceIcon />
                 </a>
               </div>
             </div>

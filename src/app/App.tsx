@@ -198,6 +198,50 @@ const openSourceData: OpenSourceRepo[] = [
   },
 ]
 
+interface AchievementItem {
+  id: string
+  title: string
+  program: string
+  role: string
+  description: string
+  badgeUrl: string
+  badgeAlt: string
+  projectUrl?: string
+  projectLabel?: string
+}
+
+const achievementsData: AchievementItem[] = [
+  {
+    id: 'wocs-project-admin',
+    title: 'NeuroArena Accepted & Project Admin',
+    program: 'Winter of Code Social (WOCS)',
+    role: 'Project Admin',
+    description: 'NeuroArena was accepted as an official project in Winter of Code Social, and I was approved as Project Admin to guide contributors and review pull requests.',
+    badgeUrl: '/images/badges/wocs-project-admin.jpg',
+    badgeAlt: 'Winter of Code Social Project Admin Badge',
+    projectUrl: 'https://github.com/PraneetNS/NeuroArena',
+    projectLabel: 'NeuroArena',
+  },
+  {
+    id: 'wocs-contributor',
+    title: 'Open Source Contributor',
+    program: 'Winter of Code Social (WOCS)',
+    role: 'Contributor',
+    description: 'Selected to join Winter of Code Social as an official contributor collaborating on community open-source repositories.',
+    badgeUrl: '/images/badges/wocs-contributor.jpg',
+    badgeAlt: 'Winter of Code Social Contributor Badge',
+  },
+  {
+    id: 'swoc-s7-contributor',
+    title: 'SWOC Season 7 Contributor',
+    program: 'Social Winter of Code (SWOC)',
+    role: 'Contributor',
+    description: 'Joined Social Winter of Code Season 7 as an official open-source contributor (@PraneetNS).',
+    badgeUrl: '/images/badges/swoc-s7-contributor.png',
+    badgeAlt: 'Social Winter of Code Season 7 Contributor Badge',
+  },
+]
+
 interface SkillCategory {
   category: string
   items: string[]
@@ -383,6 +427,15 @@ function GitMergeIcon() {
   )
 }
 
+function AwardIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="6" />
+      <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+    </svg>
+  )
+}
+
 function GraduationCapIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -527,6 +580,7 @@ export function App() {
   const [selectedSkillCategory, setSelectedSkillCategory] = useState<string>('All')
   const [commandOpen, setCommandOpen] = useState<boolean>(false)
   const [commandQuery, setCommandQuery] = useState<string>('')
+  const [activeBadge, setActiveBadge] = useState<AchievementItem | null>(null)
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false)
   const [showAllArticles, setShowAllArticles] = useState<boolean>(false)
   const [introDone, setIntroDone] = useState<boolean>(() => {
@@ -622,7 +676,7 @@ export function App() {
 
   // 1. Scroll-Spy observer for active dock indicator
   useEffect(() => {
-    const sectionIds = ['top', 'about', 'work', 'writing', 'skills', 'projects', 'open-source', 'education']
+    const sectionIds = ['top', 'about', 'work', 'writing', 'skills', 'projects', 'open-source', 'achievements', 'education']
     const handleScroll = () => {
       if (isProgrammaticScrollRef.current) return
 
@@ -673,20 +727,22 @@ export function App() {
     }
   }, [])
 
-  // 2. Keyboard shortcuts for Command Palette (Cmd+K / Ctrl+K and Esc)
+  // 2. Keyboard shortcuts for Command Palette (Cmd+K / Ctrl+K) and modals (Esc)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
+        setActiveBadge(null)
         setCommandOpen((prev) => !prev)
-      } else if (e.key === 'Escape' && commandOpen) {
-        setCommandOpen(false)
+      } else if (e.key === 'Escape') {
+        if (activeBadge) setActiveBadge(null)
+        else if (commandOpen) setCommandOpen(false)
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [commandOpen])
+  }, [commandOpen, activeBadge])
 
   // Focus search input when command palette opens
   useEffect(() => {
@@ -699,13 +755,13 @@ export function App() {
     }
   }, [commandOpen])
 
-  // Lock body scroll when command palette is open on mobile/touch
+  // Lock body scroll when command palette or badge modal is open
   useEffect(() => {
-    document.body.style.overflow = commandOpen ? 'hidden' : ''
+    document.body.style.overflow = commandOpen || activeBadge ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [commandOpen])
+  }, [commandOpen, activeBadge])
 
 
   // 3. Filtered skills computation
@@ -754,6 +810,7 @@ export function App() {
       { label: 'Go to Skills', icon: <LayersIcon />, action: () => scrollToSection('skills') },
       { label: 'Go to Projects', icon: <FolderGitIcon />, action: () => scrollToSection('projects') },
       { label: 'Go to Open Source Contributions', icon: <GitMergeIcon />, action: () => scrollToSection('open-source') },
+      { label: 'Go to Achievements', icon: <AwardIcon />, action: () => scrollToSection('achievements') },
       { label: 'Go to Education', icon: <GraduationCapIcon />, action: () => scrollToSection('education') },
       {
         label: 'Open Substack Publication (praneetsavant.substack.com)',
@@ -1271,6 +1328,53 @@ export function App() {
         </section>
 
         {/* ==================================================
+            ACHIEVEMENTS SECTION (#achievements)
+            ================================================== */}
+        <section className="portfolio-section" id="achievements" aria-label="Achievements Section">
+          <div className="section-header">
+            <h2 className="section-title">Achievements</h2>
+            <p className="section-subtitle">Open-source programs, leadership roles, and verified badges</p>
+          </div>
+
+          <div className="achievements-grid">
+            {achievementsData.map((item) => (
+              <article className="achievement-card" key={item.id}>
+                <div className="achievement-top">
+                  <span className="achievement-program">{item.program}</span>
+                  <span className="project-tag-pill">{item.role}</span>
+                </div>
+
+                <h3 className="achievement-title">{item.title}</h3>
+                <p className="achievement-desc">{item.description}</p>
+
+                <div className="project-links-row">
+                  <button
+                    type="button"
+                    className="project-action-link"
+                    onClick={() => setActiveBadge(item)}
+                  >
+                    <AwardIcon />
+                    <span>View Badge</span>
+                  </button>
+                  {item.projectUrl && item.projectLabel && (
+                    <a
+                      className="project-action-link"
+                      href={item.projectUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <GithubIcon />
+                      <span>{item.projectLabel}</span>
+                      <ArrowUpRight />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ==================================================
             EDUCATION SECTION (#education)
             ================================================== */}
         <section className="portfolio-section" id="education" aria-label="Education Section">
@@ -1375,6 +1479,16 @@ export function App() {
           </a>
 
           <a
+            href="#achievements"
+            className={`dock-item ${activeSection === 'achievements' ? 'active' : ''}`}
+            onClick={(e) => { e.preventDefault(); scrollToSection('achievements'); }}
+            aria-label="Achievements"
+          >
+            <AwardIcon />
+            <span className="dock-label">Achievements</span>
+          </a>
+
+          <a
             href="#education"
             className={`dock-item ${activeSection === 'education' ? 'active' : ''}`}
             onClick={(e) => { e.preventDefault(); scrollToSection('education'); }}
@@ -1398,6 +1512,56 @@ export function App() {
           </button>
         </nav>
       </div>
+
+      {/* ==================================================
+          BADGE LIGHTBOX MODAL
+          ================================================== */}
+      {activeBadge && (
+        <div
+          className="command-overlay badge-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeBadge.badgeAlt}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveBadge(null)
+          }}
+        >
+          <div className="badge-modal-card">
+            <div className="badge-modal-header">
+              <div>
+                <h3 className="badge-modal-title">{activeBadge.title}</h3>
+                <p className="badge-modal-subtitle">{activeBadge.program}</p>
+              </div>
+              <div className="badge-modal-actions">
+                <a
+                  href={activeBadge.badgeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-action-link"
+                >
+                  <span>Open full image</span>
+                  <ArrowUpRight />
+                </a>
+                <button
+                  type="button"
+                  className="project-action-link"
+                  onClick={() => setActiveBadge(null)}
+                  aria-label="Close badge preview"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            <div className="badge-modal-body">
+              <img
+                src={activeBadge.badgeUrl}
+                alt={activeBadge.badgeAlt}
+                className="badge-modal-img"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ==================================================
           COMMAND PALETTE / MODAL (Ctrl+K / Cmd+K)

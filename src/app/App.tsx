@@ -89,6 +89,20 @@ const GITHUB_MERGED_PRS_URL = 'https://github.com/pulls?q=is%3Apr+author%3APrane
 
 const openSourceData: OpenSourceRepo[] = [
   {
+    repo: 'pytorch/pytorch',
+    repoUrl: 'https://github.com/pytorch/pytorch',
+    language: 'Python',
+    stars: '106k+',
+    prs: [
+      {
+        number: 205147,
+        title: '[overrides] Fix Tensor shape method signatures in get_testing_overrides',
+        url: 'https://github.com/pytorch/pytorch/pull/205147',
+        mergedDate: 'Dec 2026',
+      },
+    ],
+  },
+  {
     repo: 'affaan-m/ECC',
     repoUrl: 'https://github.com/affaan-m/ECC',
     language: 'JavaScript',

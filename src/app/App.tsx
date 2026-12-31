@@ -18,6 +18,14 @@ interface ProjectItem {
 
 const projectsData: ProjectItem[] = [
   {
+    id: 'neuroarena',
+    title: 'NeuroArena',
+    description: 'An open-world 3D browser game where you collect and clean text data, then train and inspect your own small GPT entirely on-device using WebGPU (WGSL) and WebAssembly.',
+    stack: ['TypeScript', 'React', 'Three.js', 'WebGPU', 'WGSL', 'WebAssembly'],
+    githubUrl: 'https://github.com/PraneetNS/NeuroArena',
+    liveUrl: 'https://neuroarena.in',
+  },
+  {
     id: 'ai-tutor',
     title: 'Aether AI Tutor',
     description: 'An intelligent pedagogical engine featuring Bayesian Knowledge Tracing (BKT), deterministic concept-graph root cause diagnosis, and Socratic intervention dialogues.',
@@ -779,6 +787,14 @@ export function App() {
         icon: <XTwitterIcon />,
         action: () => {
           window.open('https://x.com/praneetsavant', '_blank', 'noreferrer')
+          setCommandOpen(false)
+        },
+      },
+      {
+        label: 'Open NeuroArena Live Demo (neuroarena.in)',
+        icon: <GlobeIcon />,
+        action: () => {
+          window.open('https://neuroarena.in', '_blank', 'noreferrer')
           setCommandOpen(false)
         },
       },

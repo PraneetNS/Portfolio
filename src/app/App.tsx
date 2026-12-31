@@ -26,6 +26,13 @@ const projectsData: ProjectItem[] = [
     liveUrl: 'https://neuroarena.in',
   },
   {
+    id: 'myos',
+    title: 'MyOS',
+    description: 'A 64-bit x86 operating system written from scratch in C and assembly where AI agents are a kernel feature — enforcing per-agent permissions, budgets, and tamper-evident audit logs in kernel space. Includes a custom TCP/IP + TLS 1.2 stack, ext2/3/4 & FAT filesystems, desktop window manager, 177 Linux syscalls (running Python 3.12, Git, SQLite, Go & Rust), and a minimal build in 1.25 MB RAM.',
+    stack: ['C', 'x86-64 Assembly', 'Linux ABI', 'TCP/IP & TLS', 'QEMU', 'Kernel Security'],
+    githubUrl: 'https://github.com/PraneetNS/MyOS',
+  },
+  {
     id: 'ai-tutor',
     title: 'Aether AI Tutor',
     description: 'An intelligent pedagogical engine featuring Bayesian Knowledge Tracing (BKT), deterministic concept-graph root cause diagnosis, and Socratic intervention dialogues.',
@@ -53,13 +60,6 @@ const projectsData: ProjectItem[] = [
     description: 'A voice-first educational assistant combining low-latency speech recognition, quantized local language models, and text-to-speech audio synthesis.',
     stack: ['FastAPI', 'Whisper', 'llama.cpp', 'React', 'PostgreSQL'],
     githubUrl: 'https://github.com/PraneetNS/STS-Edumentor',
-  },
-  {
-    id: 'myos',
-    title: 'MyOS x86 Kernel',
-    description: 'A custom x86 operating system kernel booting via GRUB (Multiboot2), protected mode initialization, interrupt descriptor tables (IDT/PIC), and VGA driver built in C and Assembly.',
-    stack: ['C', 'x86 Assembly', 'GRUB', 'QEMU', 'Makefile'],
-    githubUrl: 'https://github.com/PraneetNS/MyOS',
   },
   {
     id: 'air-canvas',

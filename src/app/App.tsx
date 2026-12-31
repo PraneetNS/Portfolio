@@ -772,10 +772,10 @@ export function App() {
         },
       },
       {
-        label: copiedEmail ? 'Email Copied to Clipboard!' : 'Copy Email Address (hello@praneetsavant.in)',
+        label: copiedEmail ? 'Email Copied to Clipboard!' : 'Copy Email Address (savantpraneet@gmail.com)',
         icon: <MailIcon />,
         action: () => {
-          navigator.clipboard.writeText('hello@praneetsavant.in')
+          navigator.clipboard.writeText('savantpraneet@gmail.com')
           setCopiedEmail(true)
           setTimeout(() => setCopiedEmail(false), 2000)
         },
@@ -880,7 +880,7 @@ export function App() {
               <h1 className="hero-name">Praneet Savant</h1>
               <p className="hero-headline">AI/ML engineer and full-stack developer building educational AI systems, course-grounded retrieval pipelines, and systems software.</p>
               <div className="hero-social-row">
-                <a className="social-btn" href="mailto:hello@praneetsavant.in" aria-label="Send Email (hello@praneetsavant.in)">
+                <a className="social-btn" href="mailto:savantpraneet@gmail.com" aria-label="Send Email (savantpraneet@gmail.com)">
                   <MailIcon />
                 </a>
                 <a className="social-btn" href="https://github.com/PraneetNS" target="_blank" rel="noreferrer" aria-label="GitHub Profile">
@@ -913,7 +913,7 @@ export function App() {
             <p>My core research focus centers on educational AI: course-grounded retrieval, multimodal document understanding, Bayesian Knowledge Tracing (BKT), and tutoring systems designed around student context and Socratic intervention.</p>
             <p>Across the stack, I engineer Python services, low-latency APIs, database architectures, and frontend applications — from custom operating system kernels in C to production full-stack systems.</p>
             <div className="about-actions">
-              <a className="action-pill-btn" href="mailto:hello@praneetsavant.in">
+              <a className="action-pill-btn" href="mailto:savantpraneet@gmail.com">
                 <MailIcon />
                 <span>Get in touch</span>
               </a>
@@ -1281,7 +1281,7 @@ export function App() {
           <div className="education-card">
             <div className="education-top">
               <h3 className="education-school">S. G. Balekundri Institute of Technology</h3>
-              <span className="education-date">Belgaum, Karnataka · Graduated 2024</span>
+              <span className="education-date">Belgaum, Karnataka · Graduated 2026</span>
             </div>
             <p className="education-degree">Bachelor of Technology (B.Tech)</p>
             <p className="education-detail">Rigorous engineering coursework in Data Structures & Algorithms, Operating Systems, Machine Learning, Database Management Systems, and Systems Architecture.</p>

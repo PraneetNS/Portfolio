@@ -6,7 +6,7 @@ export const siteConfig = {
   headlineLine2: 'IS COOKING',
   subheadline: 'PORTFOLIO // COMING SOON',
   status: 'CURRENTLY COOKING',
-  email: 'hello@praneetsavant.in',
+  email: 'savantpraneet@gmail.com',
   social: {
     github: 'https://github.com/PraneetNS',
     linkedin: 'https://linkedin.com/in/praneetsavant',

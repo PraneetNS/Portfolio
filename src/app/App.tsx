@@ -163,6 +163,26 @@ const openSourceData: OpenSourceRepo[] = [
     ],
   },
   {
+    repo: 'promptfoo/promptfoo',
+    repoUrl: 'https://github.com/promptfoo/promptfoo',
+    language: 'TypeScript',
+    stars: '29k+',
+    prs: [
+      {
+        number: 13592,
+        title: 'fix(csv): preserve file:// prefix for Python file assertions',
+        url: 'https://github.com/promptfoo/promptfoo/pull/13592',
+        mergedDate: 'Jan 2027',
+      },
+      {
+        number: 12441,
+        title: 'docs(site): document PROMPTFOO_SHORT_CIRCUIT_TEST_FAILURES and PROMPTFOO_CSV_DELIMITER',
+        url: 'https://github.com/promptfoo/promptfoo/pull/12441',
+        mergedDate: 'Jan 2027',
+      },
+    ],
+  },
+  {
     repo: 'yushui2022/Moltskin-Browser',
     repoUrl: 'https://github.com/yushui2022/Moltskin-Browser',
     language: 'Python',
